@@ -53,7 +53,8 @@ def check():
 def pack():
     """Archive for Colab/Kaggle: code, data, git history and saved results."""
     keep = ["kzt", "data/public", "data/phone_test", C.RESULTS.name, ".git", "run.py", "project.ipynb",
-            "build_dataset.py", "prepare_phone.py", "requirements.txt", ".gitignore"]
+            "build_dataset.py", "prepare_phone.py",
+            "synth.py", "data/web_ready", "requirements.txt", ".gitignore"]
     with zipfile.ZipFile(C.ROOT / "kzt_colab.zip", "w", zipfile.ZIP_STORED) as z:
         for name in keep:
             p = C.ROOT / name

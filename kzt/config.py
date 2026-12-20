@@ -1,9 +1,11 @@
 """All settings live here: change a value and rerun."""
+import os
 from pathlib import Path
 
-# "" is the main run (public data only). "v2" adds the web photos and writes to
-# results_v2/ and checkpoints_v2/, so the first run is never overwritten.
-RUN = ""
+# "" is the main run (public data only). "v2" (set KZT_RUN=v2) adds the synthetic
+# coin images from synth.py and writes to results_v2/ and checkpoints_v2/, so the
+# first run is never overwritten.
+RUN = os.environ.get("KZT_RUN", "")
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -27,13 +29,15 @@ WD = 1e-4
 EPOCHS = {"scratch": 30, "finetune": 10}
 LR = {"scratch": 1e-3, "finetune": 1e-4}
 
-# experiments expected to hurt (negative results), one seed each
+# experiments expected to hurt (negative results), one seed each, main run only
 NEGATIVE = {
     "neg_weak_aug": dict(aug="weak"),
     "neg_frozen": dict(freeze=True, lr=1e-3),
     "neg_high_lr": dict(lr=1e-2),
 }
 
+if RUN:
+    NEGATIVE = {}
 BOOT = 2000
 ECE_BINS = 15
 THRESHOLDS = [0.5, 0.6, 0.7, 0.8, 0.9]
