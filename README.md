@@ -1,0 +1,48 @@
+# Can you trust your model outside the lab?
+
+Classification of Kazakhstani tenge (7 coins, 4 banknotes) trained on public photos and tested on my own phone photos.
+
+| Model | val macro-F1 | phone test macro-F1 |
+|---|---|---|
+| CNN from scratch | 0.948 ± 0.009 | 0.259 ± 0.014 |
+| ResNet-18 (fine-tuned) | 0.994 ± 0.002 | 0.576 ± 0.031 |
+
+Banknotes are recognised on the phone test; most coins are not. Details: [report.pdf](report.pdf).
+
+## Try the model
+
+```bash
+pip install -r requirements.txt
+python predict.py data/phone_test/1000_tenge/1000_tenge_001.jpg
+```
+
+Trained weights: [checkpoints/finetune_seed2026.pt](checkpoints/finetune_seed2026.pt) (ResNet-18, 45 MB). A visual demo is in [demo.ipynb](demo.ipynb).
+
+`requirements.txt` pins the versions used (Python 3.13). For an NVIDIA GPU install the CUDA build of `torch` and `torchvision`.
+
+## Recompute the metrics from the saved predictions
+
+```bash
+python run.py metrics
+```
+
+This needs neither the public datasets nor the other checkpoints: it reads `results/preds_*.csv` (phone test) and `results/valpreds_*.csv` (validation).
+
+## Retrain from scratch
+
+1. Put the two public datasets in the project root, in folders `Kazakh Banknote Image Dataset (KBID)` and `Kazakhstan_Banknotes_Dataset`. They are not redistributed here.
+2. `python build_dataset.py` builds `data/public` (train and validation).
+3. `python run.py all` checks for leakage, trains every run without a checkpoint and evaluates. The committed `results/experiment_log.csv` lists the original runs; delete `results/` and `checkpoints/` to start over.
+
+[project.ipynb](project.ipynb) runs the same steps with explanations.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `kzt/config.py` | all settings |
+| `kzt/` | data, training and evaluation code |
+| `data/phone_test/` | my own test set, 212 photos, committed before training, metadata removed |
+| `results/` | experiment log, saved predictions, figures, error causes |
+| `report.md`, `report.pdf` | report |
+| `synth.py` | follow-up experiment v2: coins on generated backgrounds (not trained yet; also needs web photos that are not in the repository) |

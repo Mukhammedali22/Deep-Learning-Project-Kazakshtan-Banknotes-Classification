@@ -1,4 +1,4 @@
-"""python run.py check | train | eval | all | pack"""
+"""python run.py check | train | eval | all | metrics | pack"""
 import platform
 import subprocess
 import sys
@@ -50,11 +50,25 @@ def check():
         sys.exit("No git repository: phone_test must be committed before training.")
 
 
+def metrics():
+    """Main numbers recomputed from the saved predictions only; writes nothing."""
+    from kzt import report as r
+    print(r.seeds_table().to_string(index=False))
+    b = r.paired_bootstrap()
+    print(f"finetune - scratch on phone_test: {b['diff']:+.4f} [95% CI {b['lo']:+.4f}, {b['hi']:+.4f}]")
+    print(pandas.DataFrame([r.domain_drop(t) for t in r.MODELS]).to_string(index=False))
+    for seed in C.SEEDS:
+        y, z, _ = r.read("phone", "finetune", seed)
+        t = r.temperature(seed)
+        print(f"seed {seed}: T={t:.3f} ECE before {r.bins(y, r.softmax(z))[1]:.4f} "
+              f"after {r.bins(y, r.softmax(z, t))[1]:.4f}")
+
+
 def pack():
     """Archive for Colab/Kaggle: code, data, git history and saved results."""
     keep = ["kzt", "data/public", "data/phone_test", C.RESULTS.name, ".git", "run.py", "project.ipynb",
             "build_dataset.py", "prepare_phone.py",
-            "synth.py", "data/web_ready", "requirements.txt", ".gitignore"]
+            "synth.py", "data/web_ready", "predict.py", "README.md", "requirements.txt", ".gitignore"]
     with zipfile.ZipFile(C.ROOT / "kzt_colab.zip", "w", zipfile.ZIP_STORED) as z:
         for name in keep:
             p = C.ROOT / name
@@ -68,6 +82,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "all"
     if cmd == "pack":
         pack()
+    elif cmd == "metrics":
+        metrics()
     elif cmd in ("check", "train", "eval", "all"):
         if cmd != "eval":
             check()

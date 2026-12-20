@@ -5,7 +5,8 @@
 /data/mix_unlabeled/
 /test/
 /data/old_*/
-/checkpoints*/
+/checkpoints*/*
+!/checkpoints/finetune_seed2026.pt
 /data/web/
 /data/web_ready/
 /data/backgrounds/
