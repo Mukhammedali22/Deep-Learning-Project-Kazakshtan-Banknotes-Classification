@@ -1,0 +1,59 @@
+file,seed,true,pred,conf_raw,conf_cal,cause
+200_tenge/200_tenge_011.jpg,2026,200_tenge,50_tenge,0.99963427,0.99999857,background
+200_tenge/200_tenge_020.jpg,2026,200_tenge,5000_tenge,0.94725466,0.9965031,background
+20_tenge/20_tenge_003.jpg,2026,20_tenge,50_tenge,0.936837,0.98955965,light
+1_tenge/1_tenge_015.jpg,2026,1_tenge,5000_tenge,0.9282789,0.9929691,background
+50_tenge/50_tenge_013.jpg,2026,50_tenge,5000_tenge,0.9203178,0.98440903,background
+1_tenge/1_tenge_014.jpg,2026,1_tenge,5000_tenge,0.911199,0.98777837,background
+10_tenge/10_tenge_009.jpg,2026,10_tenge,5000_tenge,0.9091891,0.9875038,background
+50_tenge/50_tenge_002.jpg,2026,50_tenge,20_tenge,0.90596825,0.9887044,look-alike class
+10_tenge/10_tenge_010.jpg,2026,10_tenge,5_tenge,0.90177804,0.98294705,look-alike class
+50_tenge/50_tenge_008.jpg,2026,50_tenge,20_tenge,0.8573059,0.97609806,light
+20_tenge/20_tenge_005.jpg,2026,20_tenge,5000_tenge,0.83034724,0.9629826,background
+20_tenge/20_tenge_014.jpg,2026,20_tenge,50_tenge,0.8237471,0.96622723,background
+50_tenge/50_tenge_012.jpg,2026,50_tenge,20_tenge,0.8130576,0.93720156,background
+50_tenge/50_tenge_015.jpg,2026,50_tenge,5_tenge,0.79434335,0.927131,background
+20_tenge/20_tenge_004.jpg,2026,20_tenge,50_tenge,0.7719609,0.94339955,light
+10_tenge/10_tenge_017.jpg,2026,10_tenge,50_tenge,0.75264776,0.9387713,background
+20_tenge/20_tenge_002.jpg,2026,20_tenge,50_tenge,0.71755695,0.928835,background
+10_tenge/10_tenge_020.jpg,2026,10_tenge,20_tenge,0.6953136,0.8393871,background
+1_tenge/1_tenge_002.jpg,2026,1_tenge,20_tenge,0.6785494,0.89271307,background
+10_tenge/10_tenge_018.jpg,2026,10_tenge,1_tenge,0.6427141,0.841829,look-alike class
+100_tenge/100_tenge_007.jpg,2026,100_tenge,5000_tenge,0.6119904,0.837161,background
+50_tenge/50_tenge_005.jpg,2026,50_tenge,10_tenge,0.60961115,0.76868004,angle
+50_tenge/50_tenge_004.jpg,2026,50_tenge,5_tenge,0.60543203,0.75645834,angle
+10_tenge/10_tenge_002.jpg,2026,10_tenge,5_tenge,0.59649295,0.7219832,background
+5_tenge/5_tenge_002.jpg,2026,5_tenge,10_tenge,0.5929387,0.816948,background
+200_tenge/200_tenge_004.jpg,2026,200_tenge,100_tenge,0.58962756,0.81392705,background
+5_tenge/5_tenge_015.jpg,2026,5_tenge,5000_tenge,0.5844714,0.8004764,background
+10_tenge/10_tenge_008.jpg,2026,10_tenge,20_tenge,0.5645614,0.81562495,background
+100_tenge/100_tenge_002.jpg,2026,100_tenge,5000_tenge,0.55855817,0.67763686,background
+10_tenge/10_tenge_003.jpg,2026,10_tenge,20_tenge,0.55596393,0.67486465,angle
+1_tenge/1_tenge_018.jpg,2026,1_tenge,20_tenge,0.5547978,0.7340836,look-alike class
+20_tenge/20_tenge_017.jpg,2026,20_tenge,10_tenge,0.54881895,0.7501465,background
+5_tenge/5_tenge_017.jpg,2026,5_tenge,20_tenge,0.52808315,0.6167918,look-alike class
+50_tenge/50_tenge_010.jpg,2026,50_tenge,10_tenge,0.5181994,0.6497297,background
+100_tenge/100_tenge_008.jpg,2026,100_tenge,5_tenge,0.5174917,0.53642744,light
+5_tenge/5_tenge_008.jpg,2026,5_tenge,1_tenge,0.5071676,0.66020787,angle
+50_tenge/50_tenge_017.jpg,2026,50_tenge,5000_tenge,0.49807814,0.68339145,background
+10000_tenge/10000_tenge_006.jpg,2026,10000_tenge,50_tenge,0.4954556,0.6872754,background
+10_tenge/10_tenge_006.jpg,2026,10_tenge,100_tenge,0.47155252,0.6376901,background
+1_tenge/1_tenge_011.jpg,2026,1_tenge,5_tenge,0.46987438,0.676202,background
+10_tenge/10_tenge_012.jpg,2026,10_tenge,20_tenge,0.44606394,0.59892297,look-alike class
+5_tenge/5_tenge_020.jpg,2026,5_tenge,10_tenge,0.43865737,0.58581614,light
+5_tenge/5_tenge_014.jpg,2026,5_tenge,10_tenge,0.43545023,0.63216233,background
+100_tenge/100_tenge_016.jpg,2026,100_tenge,10_tenge,0.40395883,0.5819539,background
+10_tenge/10_tenge_019.jpg,2026,10_tenge,50_tenge,0.4022306,0.48943606,look-alike class
+5_tenge/5_tenge_012.jpg,2026,5_tenge,10_tenge,0.3982461,0.5413211,look-alike class
+50_tenge/50_tenge_007.jpg,2026,50_tenge,5_tenge,0.3979154,0.46864334,light
+5_tenge/5_tenge_006.jpg,2026,5_tenge,10_tenge,0.3842846,0.42312112,background
+200_tenge/200_tenge_009.jpg,2026,200_tenge,1000_tenge,0.3830345,0.49144906,background
+10_tenge/10_tenge_016.jpg,2026,10_tenge,5_tenge,0.36516762,0.5172812,look-alike class
+200_tenge/200_tenge_010.jpg,2026,200_tenge,10_tenge,0.36423638,0.50293666,background
+5_tenge/5_tenge_016.jpg,2026,5_tenge,20_tenge,0.35553414,0.44156104,look-alike class
+200_tenge/200_tenge_007.jpg,2026,200_tenge,5_tenge,0.3237647,0.43492296,background
+5_tenge/5_tenge_013.jpg,2026,5_tenge,20_tenge,0.3079482,0.4140825,background
+10_tenge/10_tenge_014.jpg,2026,10_tenge,5_tenge,0.3040216,0.43498445,background
+1_tenge/1_tenge_009.jpg,2026,1_tenge,1000_tenge,0.29036722,0.3621385,background
+5_tenge/5_tenge_019.jpg,2026,5_tenge,5000_tenge,0.2501788,0.36133748,look-alike class
+5_tenge/5_tenge_005.jpg,2026,5_tenge,100_tenge,0.24936892,0.3331379,background

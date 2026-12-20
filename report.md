@@ -71,11 +71,21 @@ Our hypothesis (not proven): public coin photos share a few backgrounds and the 
 
 **Strong augmentation gave almost nothing**: the 0.007 gap is smaller than the spread between seeds (0.031). Rotation, colour changes and cropping do not replace new backgrounds. The frozen backbone is worse because ImageNet features are not tuned to small digits and ornaments. The high learning rate destroys the pretrained weights.
 
-## Follow-up experiment v2 (designed after looking at the errors)
+## Follow-up experiments (post-hoc)
 
-To test the background hypothesis, coins were cut out of training and web photos and pasted on programmatically generated backgrounds: 1050 images, 150 per coin ([synth.py](synth.py)). Test photos are never used for training.
+Both were run after the test set had already been seen, so they are additions and **the first run remains the main result**.
 
-**Result: not trained yet.** The result above remains the main one, because the idea of v2 came from analysing the test set.
+**v2: new backgrounds.** To test the background hypothesis, coins were cut out of training and web photos and pasted on programmatically generated backgrounds: 1050 images, 150 per coin ([synth.py](synth.py)). Test photos are never used for training. Same code, 3 seeds, results in `results_v2/`.
+
+| | val macro-F1 | test macro-F1 | coins, test | banknotes, test |
+|---|---|---|---|---|
+| ResNet-18, main | 0.994 ± 0.002 | 0.576 ± 0.031 | 37.5% | 100% |
+| ResNet-18, v2 | 0.993 ± 0.002 | **0.732 ± 0.015** | **59.5%** | 99.1% |
+| CNN from scratch, v2 | 0.924 ± 0.006 | 0.348 ± 0.005 | 17.0% | 77.5% |
+
+v2 minus main on the test set (paired bootstrap): **+0.157, 95% CI [0.116, 0.201]**, better for all three seeds. The domain drop of ResNet-18 shrinks from 0.418 to 0.261 [0.221, 0.309]. Of the 58 remaining errors (best seed) 37 are background, 11 look-alike, 6 light, 4 angle. ECE is lower than before (0.091 vs 0.186) but temperature scaling again makes it worse (0.140). At threshold 0.5 the test accuracy of answered photos is 0.76 at 0.93 coverage (main run: 0.60). The effect supports the background hypothesis, but v2 changed backgrounds and added web coins at the same time, so we cannot separate them. Coins are still far worse than banknotes.
+
+**MobileNetV3-Large** (4.2M parameters, 3 seeds): val 0.987 ± 0.002, test **0.504 ± 0.033**, coins 29.6%. It is worse than ResNet-18 by 0.073 [95% CI 0.033, 0.112]: a lighter pretrained model does not help against the shift.
 
 ## Limitations
 

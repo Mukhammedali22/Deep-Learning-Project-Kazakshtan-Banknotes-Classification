@@ -1,0 +1,5 @@
+{
+  "checkpoint": "finetune_seed2026.pt",
+  "T": 0.6319762468338013,
+  "threshold": 0.5
+}

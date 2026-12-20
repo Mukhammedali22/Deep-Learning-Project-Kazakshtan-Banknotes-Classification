@@ -6,8 +6,10 @@ Classification of Kazakhstani tenge (7 coins, 4 banknotes) trained on public pho
 |---|---|---|
 | CNN from scratch | 0.948 ± 0.009 | 0.259 ± 0.014 |
 | ResNet-18 (fine-tuned) | 0.994 ± 0.002 | 0.576 ± 0.031 |
+| *post-hoc:* ResNet-18, v2 (generated backgrounds) | 0.993 ± 0.002 | 0.732 ± 0.015 |
+| *post-hoc:* MobileNetV3-Large | 0.987 ± 0.002 | 0.504 ± 0.033 |
 
-Banknotes are recognised on the phone test; most coins are not. Details: [report.pdf](report.pdf).
+Banknotes are recognised on the phone test; most coins are not. The two post-hoc rows were run after the test set had been seen, so the first two rows remain the main result. Details: [report.pdf](report.pdf).
 
 ## Try the model
 
@@ -45,4 +47,5 @@ This needs neither the public datasets nor the other checkpoints: it reads `resu
 | `data/phone_test/` | my own test set, 212 photos, committed before training, metadata removed |
 | `results/` | experiment log, saved predictions, figures, error causes |
 | `report.md`, `report.pdf` | report |
-| `synth.py` | follow-up experiment v2: coins on generated backgrounds (not trained yet; also needs web photos that are not in the repository) |
+| `results_v2/` | v2 experiment: log, predictions, figures, error causes (`KZT_RUN=v2 python run.py all`; needs the web photos, which are not in the repository) |
+| `synth.py`, `mobilenet.py` | v2 data generator; MobileNet run (summary in `results/mobilenet_summary.txt`) |

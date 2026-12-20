@@ -1,0 +1,7 @@
+finetune  val   macro-F1 0.9944 ± 0.0022
+finetune  phone macro-F1 0.5761 ± 0.0313 | coins 37.5%, banknotes 100.0%
+mobilenet val   macro-F1 0.9870 ± 0.0020
+mobilenet phone macro-F1 0.5035 ± 0.0326 | coins 29.6%, banknotes 99.6%
+mobilenet - resnet18 on phone_test: -0.0726 [95% CI -0.1117, -0.0334]
+resnet18: 11.2M parameters
+mobilenet: 4.2M parameters

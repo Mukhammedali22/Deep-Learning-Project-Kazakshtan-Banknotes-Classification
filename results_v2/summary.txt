@@ -1,0 +1,32 @@
+macro-F1 by seed
+   model split  mean_macro_f1      std             per_seed
+ scratch   val       0.924338 0.006463 0.9315 0.9190 0.9225
+ scratch phone       0.347565 0.004504 0.3439 0.3526 0.3462
+finetune   val       0.993440 0.002333 0.9909 0.9940 0.9955
+finetune phone       0.732468 0.014637 0.7484 0.7292 0.7197
+
+paired bootstrap, finetune - scratch on phone_test: +0.3849 [95% CI +0.3257, +0.4472]
+
+domain drop, val - phone_test (95% CI)
+   model     drop       lo       hi
+ scratch 0.576773 0.524251 0.636891
+finetune 0.260972 0.220939 0.309081
+
+ECE on phone_test: before 0.0905 ± 0.0180, after 0.1401 ± 0.0207
+
+threshold picked on val: 0.5 (seed 2026)
+split  threshold  coverage  accuracy  answered
+  val        0.5  1.000000  0.996109       771
+  val        0.6  0.996109  0.996094       768
+  val        0.7  0.990921  0.996073       764
+  val        0.8  0.984436  0.997365       759
+  val        0.9  0.977951  0.997347       754
+phone        0.5  0.929245  0.761421       197
+phone        0.6  0.877358  0.784946       186
+phone        0.7  0.816038  0.826590       173
+phone        0.8  0.778302  0.848485       165
+phone        0.9  0.679245  0.881944       144
+
+negative experiments (same seed)
+   model                                                                                    hyperparams  val_macro_f1  phone_macro_f1
+finetune arch=resnet18;lr=0.0001;wd=0.0001;epochs=10;batch=32;img=320;aug=strong;freeze=False;amp=False       0.99089        0.748448
