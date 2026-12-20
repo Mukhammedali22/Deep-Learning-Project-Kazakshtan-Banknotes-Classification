@@ -155,7 +155,8 @@ def load_net(tag, seed):
 
 def runs():
     """Every (tag, kind, seed, options) of the project."""
-    for kind in ["scratch", "finetune"]:
+    kinds = ["scratch", "finetune"]
+    for kind in kinds[::-1] if C.RUN else kinds:  # v2: the main model first
         for seed in C.SEEDS:
             yield kind, kind, seed, {}
     for tag, opts in C.NEGATIVE.items():
