@@ -95,7 +95,7 @@ def train(tag, kind, seed, lr=None, aug="strong", freeze=False, epochs=None, not
     arch = "scratch" if kind == "scratch" else C.MAIN
     lr = lr or C.LR[kind]
     epochs = epochs or C.EPOCHS[kind]
-    dl = loader(C.TRAIN, aug, seed, shuffle=True)
+    dl = loader(C.TRAIN_DIRS, aug, seed, shuffle=True)
     val = loader(C.VAL)
     net = build(arch).to(DEVICE)
     if freeze:  # train only the new head; batchnorm statistics stay as pretrained

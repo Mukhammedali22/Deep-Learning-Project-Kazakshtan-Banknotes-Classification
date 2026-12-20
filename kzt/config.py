@@ -1,13 +1,20 @@
 """All settings live here: change a value and rerun."""
 from pathlib import Path
 
+# "" is the main run (public data only). "v2" adds the web photos and writes to
+# results_v2/ and checkpoints_v2/, so the first run is never overwritten.
+RUN = ""
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TRAIN = DATA / "public" / "train"
 VAL = DATA / "public" / "val"
 PHONE = DATA / "phone_test"
-RESULTS = ROOT / "results"
-CKPT = ROOT / "checkpoints"
+EXTRA_TRAIN = {"v2": [DATA / "web_ready"]}
+TRAIN_DIRS = [TRAIN, *EXTRA_TRAIN.get(RUN, [])]
+SUFFIX = f"_{RUN}" if RUN else ""
+RESULTS = ROOT / f"results{SUFFIX}"
+CKPT = ROOT / f"checkpoints{SUFFIX}"
 
 CLASSES = [f"{v}_tenge" for v in (1, 5, 10, 20, 50, 100, 200, 500, 1000, 5000, 10000)]
 

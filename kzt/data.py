@@ -50,7 +50,8 @@ def transform(kind):
 
 class Money(Dataset):
     def __init__(self, folder, kind="eval"):
-        self.items = files(folder)
+        folders = folder if isinstance(folder, list) else [folder]
+        self.items = [item for f in folders for item in files(f)]
         self.tf = transform(kind)
 
     def __len__(self):
@@ -75,10 +76,10 @@ def loader(folder, kind="eval", seed=0, shuffle=False):
 
 
 def counts():
-    splits = {"train": C.TRAIN, "val": C.VAL, "phone_test": C.PHONE}
+    splits = {"train": C.TRAIN_DIRS, "val": [C.VAL], "phone_test": [C.PHONE]}
     t = pd.DataFrame(index=C.CLASSES)
-    for name, folder in splits.items():
-        y = [i for _, i in files(folder)] if folder.is_dir() else []
+    for name, folders in splits.items():
+        y = [i for f in folders if f.is_dir() for _, i in files(f)]
         t[name] = np.bincount(np.array(y, dtype=int), minlength=len(C.CLASSES))
     t.loc["TOTAL"] = t.sum()
     return t
@@ -94,7 +95,8 @@ def dhash(path):
 def leakage():
     """Pairs of identical (md5) or identical-looking (dhash) files in different splits."""
     rows = []
-    for split, folder in {"train": C.TRAIN, "val": C.VAL, "phone_test": C.PHONE}.items():
+    splits = [("train", f) for f in C.TRAIN_DIRS] + [("val", C.VAL), ("phone_test", C.PHONE)]
+    for split, folder in splits:
         for p, _ in files(folder):
             rows.append((split, p.relative_to(C.ROOT).as_posix(),
                          hashlib.md5(p.read_bytes()).hexdigest(), dhash(p)))

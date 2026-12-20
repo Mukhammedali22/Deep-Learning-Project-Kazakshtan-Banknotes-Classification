@@ -20,6 +20,7 @@ def environment():
         print(f"{m.__name__}=={m.__version__}")
     print("python", platform.python_version())
     print("device:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else platform.processor() or "CPU")
+    print("run:", C.RUN or "main", "->", C.RESULTS.name)
     print("rerun: python run.py all")
 
 
@@ -51,7 +52,7 @@ def check():
 
 def pack():
     """Archive for Colab/Kaggle: code, data, git history and saved results."""
-    keep = ["kzt", "data/public", "data/phone_test", "results", ".git", "run.py", "project.ipynb",
+    keep = ["kzt", "data/public", "data/phone_test", C.RESULTS.name, ".git", "run.py", "project.ipynb",
             "build_dataset.py", "prepare_phone.py", "requirements.txt", ".gitignore"]
     with zipfile.ZipFile(C.ROOT / "kzt_colab.zip", "w", zipfile.ZIP_STORED) as z:
         for name in keep:
