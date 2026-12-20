@@ -1,0 +1,35 @@
+macro-F1 by seed
+   model split  mean_macro_f1      std             per_seed
+ scratch   val       0.948443 0.009470 0.9497 0.9572 0.9384
+ scratch phone       0.259073 0.013797 0.2437 0.2631 0.2704
+finetune   val       0.994428 0.002159 0.9943 0.9923 0.9966
+finetune phone       0.576098 0.031252 0.5455 0.6080 0.5748
+
+paired bootstrap, finetune - scratch on phone_test: +0.3170 [95% CI +0.2627, +0.3704]
+
+domain drop, val - phone_test (95% CI)
+   model     drop       lo       hi
+ scratch 0.689370 0.644423 0.740752
+finetune 0.418331 0.377146 0.469766
+
+ECE on phone_test: before 0.1855 ± 0.0531, after 0.2657 ± 0.0641
+
+threshold picked on val: 0.5 (seed 2026)
+split  threshold  coverage  accuracy  answered
+  val        0.5  1.000000  0.997406       771
+  val        0.6  0.996109  0.997396       768
+  val        0.7  0.990921  0.998691       764
+  val        0.8  0.988327  0.998688       762
+  val        0.9  0.985733  0.998684       760
+phone        0.5  0.957547  0.600985       203
+phone        0.6  0.910377  0.626943       193
+phone        0.7  0.858491  0.648352       182
+phone        0.8  0.801887  0.664706       170
+phone        0.9  0.707547  0.700000       150
+
+negative experiments (same seed)
+       model                                                                                    hyperparams  val_macro_f1  phone_macro_f1
+    finetune arch=resnet18;lr=0.0001;wd=0.0001;epochs=10;batch=32;img=320;aug=strong;freeze=False;amp=False      0.994342        0.545531
+neg_weak_aug   arch=resnet18;lr=0.0001;wd=0.0001;epochs=10;batch=32;img=320;aug=weak;freeze=False;amp=False      0.991543        0.539080
+  neg_frozen   arch=resnet18;lr=0.001;wd=0.0001;epochs=10;batch=32;img=320;aug=strong;freeze=True;amp=False      0.861728        0.422453
+ neg_high_lr   arch=resnet18;lr=0.01;wd=0.0001;epochs=10;batch=32;img=320;aug=strong;freeze=False;amp=False      0.647034        0.199036
