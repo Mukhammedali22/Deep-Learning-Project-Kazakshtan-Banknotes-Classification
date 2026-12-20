@@ -1,0 +1,12 @@
+/Kazakh Banknote Image Dataset (KBID)/
+/Kazakhstan_Banknotes_Dataset/
+/kzt_dataset/
+/data/public/
+/data/mix_unlabeled/
+/test/
+/data/old_*/
+/checkpoints/
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+/task.md
