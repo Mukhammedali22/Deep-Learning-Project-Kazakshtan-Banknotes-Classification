@@ -83,7 +83,7 @@ No model was trained on the test photos, but both ideas came from the test error
 | ResNet-18, v2 | 0.993 ± 0.002 | **0.732 ± 0.015** | **59.5%** | 99.1% |
 | CNN from scratch, v2 | 0.924 ± 0.006 | 0.348 ± 0.005 | 17.0% | 77.5% |
 
-v2 minus main on the test set (paired bootstrap): **+0.157, 95% CI [0.116, 0.201]**, better for all three seeds. The domain drop of ResNet-18 shrinks from 0.418 to 0.261 [0.221, 0.309]. Of the 58 remaining errors (best seed) 37 are background, 11 look-alike, 6 light, 4 angle. ECE is lower than before (0.091 vs 0.186) but temperature scaling again makes it worse (0.140). At threshold 0.5 the test accuracy of answered photos is 0.76 at 0.93 coverage (main run: 0.60). This supports the background hypothesis, but v2 changed backgrounds and added web coins together. Coins are still far worse than banknotes.
+v2 minus main on the test set (paired bootstrap): **+0.156, 95% CI [0.116, 0.201]**, better for all three seeds. The domain drop of ResNet-18 shrinks from 0.418 to 0.261 [0.221, 0.309]. Of the 58 remaining errors (best seed) 37 are background, 11 look-alike, 6 light, 4 angle. ECE is lower than before (0.091 vs 0.186) but temperature scaling again makes it worse (0.140). At threshold 0.5 the test accuracy of answered photos is 0.76 at 0.93 coverage (main run: 0.60). This supports the background hypothesis, but v2 changed backgrounds and added web coins together. Coins are still far worse than banknotes.
 
 **MobileNetV3-Large** (4.2M parameters, 3 seeds): val 0.987 ± 0.002, test **0.504 ± 0.033**, coins 29.6%. It is worse than ResNet-18 by 0.073 [95% CI 0.033, 0.112]: a lighter pretrained model does not help against the shift.
 
@@ -95,3 +95,7 @@ v2 minus main on the test set (paired bootstrap): **+0.157, 95% CI [0.116, 0.201
 - Error causes were judged by eye, one per photo.
 
 **Reproduction:** `python run.py all`. All numbers come from `results/preds_*.csv` and `results/valpreds_*.csv`; the run log is `results/experiment_log.csv`.
+
+## AI-use statement
+
+I used Claude (Anthropic's Claude Code) throughout. **I did:** chose the topic and classes, took the 212 test photos, collected the web photos, wrote the hypotheses, chose the follow-up experiments and reviewed the results. **Claude did, under my direction:** wrote the code, ran the experiments, helped enrich the training data with the web photos I supplied (cut-outs of coins on generated backgrounds), and drafted the report and slides. The main numbers (macro-F1, bootstrap intervals, domain drop, ECE, coin and banknote accuracy) can be recomputed from the saved predictions with `python run.py metrics` and `KZT_RUN=v2 python run.py metrics`. The first also prints the v2 and MobileNet comparisons. I take responsibility for the content.

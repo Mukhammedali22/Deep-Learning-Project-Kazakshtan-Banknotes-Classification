@@ -62,6 +62,52 @@ def metrics():
         t = r.temperature(seed)
         print(f"seed {seed}: T={t:.3f} ECE before {r.bins(y, r.softmax(z))[1]:.4f} "
               f"after {r.bins(y, r.softmax(z, t))[1]:.4f}")
+    kind_shares(r)
+    if not C.RUN:
+        compare_runs(r)
+
+
+def _phone(folder, tag):
+    """(true, [pred per seed]) for one model from a results folder, as class indices."""
+    ys, preds = None, []
+    for seed in C.SEEDS:
+        d = pandas.read_csv(C.ROOT / folder / f"preds_{tag}_seed{seed}.csv")
+        ys = d.true_label.map(C.CLASSES.index).to_numpy()
+        preds.append(d.pred_label.map(C.CLASSES.index).to_numpy())
+    return ys, preds
+
+
+def kind_shares(r):
+    """Share of correct answers on phone_test for coins and banknotes, mean over seeds."""
+    import numpy as np
+    note = np.array([c.split("_")[0] in {"500", "1000", "5000", "10000"} for c in C.CLASSES])
+    for tag in r.MODELS:
+        y, preds = _phone(C.RESULTS.name, tag)
+        coin = np.mean([(p == y)[~note[y]].mean() for p in preds])
+        bank = np.mean([(p == y)[note[y]].mean() for p in preds])
+        print(f"{tag}: coins correct {coin:.1%}, banknotes correct {bank:.1%}")
+
+
+def compare_runs(r):
+    """Paired bootstrap on the same phone photos: v2 - main, and mobilenet - resnet18 (if their files exist)."""
+    import numpy as np
+    pairs = [("results_v2", "finetune", "results", "finetune", "v2 - main (resnet18)"),
+             ("results", "mobilenet", "results", "finetune", "mobilenet - resnet18")]
+    for fa, ta, fb, tb, name in pairs:
+        if not (C.ROOT / fa / f"preds_{ta}_seed{C.SEEDS[0]}.csv").exists():
+            continue
+        ya, a = _phone(fa, ta)
+        yb, b = _phone(fb, tb)
+        assert (ya == yb).all(), "photo order differs"
+        rng, n = np.random.default_rng(0), len(ya)
+        d = []
+        for _ in range(C.BOOT):
+            i = rng.integers(0, n, n)
+            d.append(r.mean_f1(ya, a, i) - r.mean_f1(ya, b, i))
+        everything = np.arange(n)
+        lo, hi = r.ci(d)
+        print(f"{name} on phone_test: {r.mean_f1(ya, a, everything) - r.mean_f1(ya, b, everything):+.4f} "
+              f"[95% CI {lo:+.4f}, {hi:+.4f}]")
 
 
 def pack():
