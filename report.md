@@ -9,7 +9,7 @@
 ## Data and method
 
 - **11 classes:** 7 coins (1–200 ₸) and 4 banknotes (500, 1000, 5000, 10000 ₸).
-- **Public data:** two datasets (KBID and Kazakhstan Banknotes Dataset), 3092 train and 771 validation images. Exact copies were removed, and neighbouring shots of one series are never split between train and validation.
+- **Public data:** two Mendeley datasets, [KBID](https://data.mendeley.com/datasets/gyw87k93yb/1) (doi:10.1016/j.dib.2024.110076) and [Banknotes with Annotations](https://data.mendeley.com/datasets/dny3dgvvw8/1) (doi:10.1016/j.dib.2026.112634), 3092 train and 771 validation images. Exact copies were removed, and neighbouring shots of one series are never split between train and validation.
 - **Test:** 212 of my own photos (vivo X300 FE), committed to git before training. No MD5 or dHash duplicates across train, validation and test. The public photos were also taken with phones, so the shift here means another device, backgrounds, light and angle.
 - **Models:** a CNN from scratch (5 convolutional blocks, about 1M parameters, 30 epochs) and ResNet-18 with ImageNet weights (10 epochs). Input 320 px, AdamW, cosine schedule, 3 seeds each, best weights by validation macro-F1.
 

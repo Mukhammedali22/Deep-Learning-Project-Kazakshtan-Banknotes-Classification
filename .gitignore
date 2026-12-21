@@ -7,6 +7,7 @@
 /data/old_*/
 /checkpoints*/*
 !/checkpoints/finetune_seed2026.pt
+!/checkpoints_v2/finetune_seed2026.pt
 /data/web/
 /data/web_ready/
 /data/backgrounds/
