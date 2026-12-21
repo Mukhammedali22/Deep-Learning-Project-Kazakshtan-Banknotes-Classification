@@ -73,7 +73,7 @@ Our hypothesis (not proven): public coin photos share a few backgrounds and the 
 
 ## Follow-up experiments (post-hoc)
 
-No model was trained on the test photos, but both ideas came from the test errors of the first run, so this is not an independent check: **the first run remains the main result**, and v2 needs a fresh test set to be confirmed.
+No model was trained on the test photos, but both ideas came from the test errors of the first run, so **the first run remains the main result**.
 
 **v2: new backgrounds.** To test the background hypothesis, coins were cut out of training and web photos and pasted on programmatically generated backgrounds: 1050 images, 150 per coin ([synth.py](synth.py)). Test photos are never used for training. Same code, 3 seeds, results in `results_v2/`.
 
