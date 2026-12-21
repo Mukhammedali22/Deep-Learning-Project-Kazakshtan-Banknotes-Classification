@@ -9,7 +9,7 @@ Classification of Kazakhstani tenge (7 coins, 4 banknotes) trained on public pho
 | *post-hoc:* ResNet-18, v2 (generated backgrounds) | 0.993 ± 0.002 | 0.732 ± 0.015 |
 | *post-hoc:* MobileNetV3-Large | 0.987 ± 0.002 | 0.504 ± 0.033 |
 
-Banknotes are recognised on the phone test; most coins are not. The two post-hoc rows were run after the test set had been seen, so the first two rows remain the main result. Details: [report.pdf](report.pdf).
+Banknotes are recognised on the phone test; most coins are not. The two post-hoc rows were chosen after analysing the test errors of the first run (no model is trained on the test photos), so they are not an independent check and the first two rows remain the main result. Details: [report.pdf](report.pdf).
 
 ## Try the model
 
